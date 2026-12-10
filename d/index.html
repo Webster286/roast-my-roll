@@ -31,7 +31,7 @@ button.copy{background:none;border:1px solid #555;color:#F4F1EA;border-radius:12
   <h1 id="h"></h1>
   <p id="lead"></p>
   <a class="cta" id="open" href="#"></a>
-  <a class="ghost" id="store" href="https://apps.apple.com/de/app/id6830547374"></a>
+  <a class="ghost" id="store" href="https://apps.apple.com/de/app/id6830547374?pt=129738193&amp;ct=invite&amp;mt=8"></a>
   <div class="code" id="codebox"><span id="codelabel"></span><b id="code"></b>
     <button class="copy" id="copy" type="button"></button>
   </div>
@@ -45,19 +45,19 @@ button.copy{background:none;border:1px solid #555;color:#F4F1EA;border-radius:12
       duelL: 'Wer ist die größere Nachteule, wer hat mehr Selfies? Mach deinen Rückblick bei roast my roll und vergleicht euch.',
       groupL: 'Wer ist die Nachteule, wer der Selfie-Star? Mach deinen Rückblick – danach bekommt jede Person in der Gruppe ihren Titel.',
       open: 'In der App öffnen', store: 'Gratis im App Store laden', codeLabel: 'Code der Einladung', copy: 'Code kopieren', copied: 'Kopiert ✓',
-      after: 'Noch keine App? Erst laden, dann hier nochmal auf „In der App öffnen“ tippen – oder den Code im Duell einfügen.',
+      after: 'Meldung „Adresse ungültig“? Dann fehlt die App oder sie ist nicht aktuell: erst laden bzw. aktualisieren, dann hier nochmal auf „In der App öffnen“ tippen – oder den Code im Duell einfügen.',
       privacy: 'Komplett offline: Kein Foto verlässt dein iPhone. Geteilt werden nur Zahlen.', bad: 'Dieser Link ist unvollständig. Lass ihn dir nochmal schicken.' },
     en: { duelH: 'You’ve been challenged to a photo duel 🔥', groupH: 'You’re invited to a group roast 🔥',
       duelL: 'Who’s the bigger night owl, who has more selfies? Do your roast on roast my roll and compare.',
       groupL: 'Who’s the night owl, who’s the selfie star? Do your roast – then everyone in the group gets their title.',
       open: 'Open in the app', store: 'Get it free on the App Store', codeLabel: 'Invite code', copy: 'Copy code', copied: 'Copied ✓',
-      after: 'No app yet? Get it first, then tap “Open in the app” here again – or paste the code in the duel.',
+      after: 'Seeing “address is invalid”? The app is missing or out of date: get or update it first, then tap “Open in the app” here again – or paste the code in the duel.',
       privacy: 'Fully offline: no photo ever leaves your iPhone. Only numbers are shared.', bad: 'This link is incomplete. Ask for it again.' },
     es: { duelH: 'Te han retado a un duelo de fotos 🔥', groupH: 'Te invitan a un roast de grupo 🔥',
       duelL: '¿Quién es más búho nocturno, quién tiene más selfies? Haz tu roast en roast my roll y comparad.',
       groupL: '¿Quién es el búho, quién la estrella del selfie? Haz tu roast y luego cada persona del grupo recibe su título.',
       open: 'Abrir en la app', store: 'Descárgala gratis en el App Store', codeLabel: 'Código de la invitación', copy: 'Copiar código', copied: 'Copiado ✓',
-      after: '¿Aún sin la app? Descárgala y vuelve a tocar «Abrir en la app» aquí, o pega el código en el duelo.',
+      after: '¿Sale «la dirección no es válida»? Falta la app o no está actualizada: descárgala o actualízala y vuelve a tocar «Abrir en la app» aquí, o pega el código en el duelo.',
       privacy: 'Totalmente offline: ninguna foto sale de tu iPhone. Solo se comparten números.', bad: 'Este enlace está incompleto. Pide que te lo vuelvan a mandar.' }
   };
   var lang = (navigator.language || 'de').slice(0, 2);
@@ -80,6 +80,15 @@ button.copy{background:none;border:1px solid #555;color:#F4F1EA;border-radius:12
   $('privacy').textContent = t.privacy;
   if (!code) { $('open').style.display = 'none'; $('codebox').style.display = 'none'; $('after').style.display = 'none'; }
   $('open').href = 'roastmyroll://duel?c=' + encodeURIComponent(code) + (group ? '&g=1' : '');
+  // App nicht installiert/zu alt: Seite bleibt sichtbar → Hinweis hervorheben
+  $('open').addEventListener('click', function () {
+    setTimeout(function () {
+      if (document.visibilityState === 'visible') {
+        $('after').style.color = '#D7FF3A';
+        $('after').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }, 1500);
+  });
   $('copy').addEventListener('click', function () {
     var done = function () { $('copy').textContent = t.copied; };
     if (navigator.clipboard) navigator.clipboard.writeText(code).then(done, done); else done();
@@ -88,4 +97,3 @@ button.copy{background:none;border:1px solid #555;color:#F4F1EA;border-radius:12
 </script>
 </body>
 </html>
-
